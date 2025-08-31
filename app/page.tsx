@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import React, { useCallback, useMemo, useState } from "react";
 import { useDropzone } from "react-dropzone";
@@ -59,7 +59,14 @@ export default function Page() {
         const analysis = analyzeText(text);
         out.push({ name: f.name, type: f.type || "unknown", size: f.size, text, analysis });
       } catch (err: any) {
-        out.push({ name: f.name, type: f.type || "unknown", size: f.size, text: "", analysis: analyzeText(""), error: err?.message ?? "Failed to process file"});
+        out.push({
+          name: f.name,
+          type: f.type || "unknown",
+          size: f.size,
+          text: "",
+          analysis: analyzeText(""),
+          error: err?.message ?? "Failed to process file"
+        });
       }
     }
 
@@ -67,7 +74,10 @@ export default function Page() {
     setIsProcessing(false);
   };
 
-  const totalWords = useMemo(() => results.reduce((n, r) => n + r.analysis.metrics.wordCount, 0), [results]);
+  const totalWords = useMemo(
+    () => results.reduce((n, r) => n + r.analysis.metrics.wordCount, 0),
+    [results]
+  );
 
   return (
     <main className="container">
@@ -86,7 +96,7 @@ export default function Page() {
           <div
             {...getRootProps({
               className: clsx("dropzone", isDragActive && "ring-2"),
-              style: isDragActive ? { borderColor: "var(--brand)", boxShadow: "0 0 0 4px var(--ring)" } : {}
+              style: isDragActive ? { borderColor: "var(--brand)" } : {}
             })}
           >
             <input {...getInputProps()} />

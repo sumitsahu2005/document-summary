@@ -21,7 +21,7 @@ export function analyzeText(text: string): Analysis {
   const hashtags = (text.match(/(^|\s)#\w+/g) || []).length;
   const mentions = (text.match(/(^|\s)@\w+/g) || []).length;
   const links = (text.match(linkRegex) || []).length;
-  const emojis = Array.from(text).filter(ch => emojiRegex.test(ch)).length;
+  const emojis = Array.from(text).filter((ch) => emojiRegex.test(ch)).length;
   const chars = text.length;
   const readingTimeMin = Math.max(1, Math.round(words / 180));
 
@@ -36,7 +36,16 @@ export function analyzeText(text: string): Analysis {
   if (/\n{3,}/.test(text)) suggestions.push("Remove excessive blank lines for better readability.");
 
   return {
-    metrics: { charCount: chars, wordCount: words, sentenceCount: sentences, hashtags, mentions, links, emojis, readingTimeMin },
+    metrics: {
+      charCount: chars,
+      wordCount: words,
+      sentenceCount: sentences,
+      hashtags,
+      mentions,
+      links,
+      emojis,
+      readingTimeMin
+    },
     suggestions: suggestions.length ? suggestions : ["Looks good! Consider testing multiple variants to see what performs best."]
   };
 }
